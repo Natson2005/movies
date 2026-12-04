@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Countdowns to upcoming movies and TV shows, plus what is in cinemas now.">
+  <meta name="description" content="Countdowns to upcoming movies and TV shows in every genre, plus what is in cinemas and streaming now.">
   <title>Release Board</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,14 +114,19 @@ footer .src { display: flex; flex-wrap: wrap; gap: 4px 14px; }
   .cd { grid-column: 1 / -1; text-align: left; padding-left: calc(3.4rem + 12px); }
   .chips .lab { width: 100%; }
 }
+
+  .stub.tbd b,.cd.tbd{color:var(--muted,#888)}
+  .cd.tbd{font-size:.95rem}
+  .tag.tv{font-weight:700}
+  .empty{padding:24px 0;opacity:.7}
 </style>
 </head>
 <body>
   <div class="wrap">
     <header class="mast">
       <div class="brand">Release Board</div>
-      <h1>Movies and TV shows</h1>
-      <p>What is in cinemas now and what is going to be released.</p>
+      <h1>Movies and TV shows, all genres</h1>
+      <p>What is in cinemas, what is streaming now and what opens next, with a live countdown to each premiere.</p>
       <div class="asof" id="asof"></div>
     </header>
 
@@ -139,24 +144,34 @@ footer .src { display: flex; flex-wrap: wrap; gap: 4px 14px; }
       <ul class="rows" id="nowRows"></ul>
     </section>
 
+    <section class="section" id="streamSec" hidden>
+      <div class="sec-head"><h2>Now streaming</h2><span id="streamN"></span></div>
+      <ul class="rows" id="streamRows"></ul>
+    </section>
+
     <section class="section" id="soonSec">
       <div class="sec-head"><h2>Coming soon</h2><span>Countdown to 00:00 on the release date, your local time</span></div>
       <div id="soonBody"></div>
+    </section>
+
+    <section class="section" id="tbaSec" hidden>
+      <div class="sec-head"><h2>Date not announced yet</h2><span id="tbaN"></span></div>
+      <ul class="rows" id="tbaRows"></ul>
     </section>
 
     <footer>
       <p>Dates are for the US or global release and can move. Titles that open the same day as another big release are marked.</p>
       <div class="src">
         <span>Sources:</span>
+        <a href="https://www.rottentomatoes.com/" target="_blank" rel="noopener">Rotten Tomatoes</a>
+        <a href="https://www.slashfilm.com/" target="_blank" rel="noopener">SlashFilm</a>
+        <a href="https://www.the-numbers.com/movies/release-schedule" target="_blank" rel="noopener">The Numbers</a>
         <a href="https://www.boxofficemojo.com/calendar/" target="_blank" rel="noopener">Box Office Mojo</a>
-        <a href="https://www.movieinsider.com/movies/2027" target="_blank" rel="noopener">Movie Insider</a>
-        <a href="https://www.cinemablend.com/movies/upcoming-2027-movies-new-release-dates-theaters-streaming" target="_blank" rel="noopener">CinemaBlend</a>
-        <a href="https://au.variety.com/2026/film/news/greta-gerwig-narnia-netflix-release-date-36132/" target="_blank" rel="noopener">Variety</a>
-        <a href="https://www.avclub.com/avengers-doomsday-dune-part-three-same-day-release-december-18" target="_blank" rel="noopener">AV Club</a>
-        <a href="https://www.theonering.net/torwp/2026/05/11/121807-rings-of-power-season-3-release-date-confirmed-for-november-11-on-prime-video/" target="_blank" rel="noopener">TheOneRing.net</a>
-        <a href="https://www.tvline.com/2222636/blade-runner-2099-teaser-trailer-release-date-prime-video/" target="_blank" rel="noopener">TVLine</a>
-        <a href="https://9to5mac.com/2026/09/04/silo-season-4-just-got-its-release-date-on-apple-tv-and-first-trailer/" target="_blank" rel="noopener">9to5Mac</a>
-        <a href="https://www.nintendolife.com/news/2026/05/the-live-action-zelda-movie-has-a-new-worldwide-release-date" target="_blank" rel="noopener">Nintendo Life</a>
+        <a href="https://www.looper.com/" target="_blank" rel="noopener">Looper</a>
+        <a href="https://www.tvline.com/" target="_blank" rel="noopener">TVLine</a>
+        <a href="https://www.timeout.com/" target="_blank" rel="noopener">Time Out</a>
+        <a href="https://www.joblo.com/" target="_blank" rel="noopener">JoBlo</a>
+        <a href="https://epicstream.com/" target="_blank" rel="noopener">Epicstream</a>
       </div>
     </footer>
   </div>
